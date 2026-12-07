@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tinh Hoa Ẩm Thực Việt Nam</title>
+    <!-- Font chữ tiếng Việt đẹp từ Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #B8332A;       /* Đỏ gạch truyền thống */
+            --primary-dark: #8E221A;
+            --accent: #D98A2B;        /* Vàng nghệ */
+            --bg-cream: #FAF6F0;      /* Màu kem gạo */
+            --bg-white: #FFFFFF;
+            --text-dark: #2C221E;
+            --text-muted: #6E625D;
+            --shadow: 0 10px 30px rgba(44, 34, 30, 0.08);
+            --radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- NAVIGATION --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(250, 246, 240, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(184, 51, 42, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 92vh;
+            margin-top: 65px;
+            background: linear-gradient(rgba(25, 15, 10, 0.55), rgba(25, 15, 10, 0.7)),
+                        url('https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            padding: 0 1.5rem;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4.2rem);
+            line-height: 1.15;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #f0e6e0;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: var(--primary);
+            color: #fff;
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(184, 51, 42, 0.35);
+        }
+
+        /* --- SECTIONS COMMON --- */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 3.5rem;
+        }
+
+        .section-subtitle {
+            color: var(--primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 0.85rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        /* --- TRIẾT LÝ ÂM DƯƠNG --- */
+        .philosophy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .philo-card {
+            background: var(--bg-white);
+            padding: 2.2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .philo-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .philo-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .philo-card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 0.8rem;
+            color: var(--primary);
+        }
+
+        .philo-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* --- MENU & FILTER --- */
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .filter-btn {
+            padding: 10px 24px;
+            border-radius: 50px;
+            border: 1.5px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .dishes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 2.2rem;
+        }
+
+        .dish-card {
+            background: var(--bg-white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dish-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(44, 34, 30, 0.14);
+        }
+
+        .dish-img-wrapper {
+            position: relative;
+            height: 230px;
+            overflow: hidden;
+        }
+
+        .dish-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .dish-card:hover .dish-img-wrapper img {
+            transform: scale(1.08);
+        }
+
+        .region-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(44, 34, 30, 0.8);
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 500;
+        }
+
+        .dish-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dish-title {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .dish-desc {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .dish-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #f0ebe6;
+            padding-top: 1rem;
+        }
+
+        .dish-tag {
+            font-size: 0.82rem;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .btn-detail {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-family: inherit;
+        }
+
+        .btn-detail:hover {
+            text-decoration: underline;
+        }
+
+        /* --- MODAL CHI TIẾT MÓN ĂN --- */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal.open {
+            display: flex;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .modal-content {
+            background: var(--bg-white);
+            max-width: 650px;
+            width: 100%;
+            border-radius: var(--radius);
+            overflow: hidden;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--text-dark);
+            z-index: 10;
+        }
+
+        .modal-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .modal-body h2 {
+            font-size: 1.9rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-meta {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 1.2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .modal-section-title {
+            font-weight: 700;
+            margin: 1rem 0 0.5rem;
+            color: var(--text-dark);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #231915;
+            color: #d6ccc6;
+            padding: 4rem 2rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-brand h3 {
+            color: #fff;
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-col h4 {
+            color: #fff;
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 0.6rem;
+            font-size: 0.9rem;
+        }
+
+        .footer-col a {
+            color: #d6ccc6;
+            text-decoration: none;
+        }
+
+        .footer-col a:hover {
+            color: var(--accent);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            font-size: 0.85rem;
+            color: #968982;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero { height: 75vh; }
+            section { padding: 3.5rem 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">🥢 Hương Vị Việt</a>
+            <ul class="nav-links">
+                <li><a href="#triet-ly">Triết Lý</a></li>
+                <li><a href="#mon-an">Đặc Sản 3 Miền</a></li>
+                <li><a href="#lien-he">Liên Hệ</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" style="max-width: 100%; padding: 0 1.5rem;">
+        <div class="hero-content">
+            <span class="hero-tag">Di sản văn hóa & Hương vị</span>
+            <h1>Tinh Hoa Ẩm Thực Việt Nam</h1>
+            <p>Hành trình khám phá sự giao thoa tinh tế giữa ngũ vị, thảo mộc tự nhiên và bản sắc văn hóa trải dài từ núi rừng Tây Bắc đến vùng sông nước Cửu Long.</p>
+            <a href="#mon-an" class="btn-primary">Khám Phá Thực Đơn</a>
+        </div>
+    </section>
+
+    <!-- TRIẾT LÝ ẨM THỰC -->
+    <section id="triet-ly">
+        <div class="section-header">
+            <span class="section-subtitle">Nét Đẹp Truyền Thống</span>
+            <h2 class="section-title">Nghệ Thuật Cân Bằng Ngũ Vị</h2>
+            <p style="color: var(--text-muted);">Ẩm thực Việt không chỉ để thưởng thức mà còn là sự hòa quyện giữa thiên nhiên, con người và triết lý âm dương ngũ hành.</p>
+        </div>
+
+        <div class="philosophy-grid">
+            <div class="philo-card">
+                <div class="philo-icon">🌿</div>
+                <h3>Tươi Ngon & Thảo Mộc</h3>
+                <p>Ưu tiên nguyên liệu tươi sống theo mùa kết hợp cùng hàng chục loại rau thơm, gia vị tự nhiên giúp món ăn thanh nhẹ và tốt cho sức khỏe.</p>
+            </div>
+            <div class="philo-card">
+                <div class="philo-icon">⚖️</div>
+                <h3>Hài Hòa Ngũ Vị</h3>
+                <p>Sự phối trộn khéo léo giữa Chua – Cay – Mặn – Ngọt – Đắng tạo nên tầng hương vị bùng nổ nhưng không hề lấn át lẫn nhau.</p>
+            </div>
+            <div class="philo-card">
+                <div class="philo-icon">🥣</div>
+                <h3>Linh Hồn Nước Chấm</h3>
+                <p>Từ bát nước mắm tỏi ớt chua ngọt đến mắm tôm, mắm nêm — mỗi món ăn đều có một loại nước chấm riêng nâng tầm hương vị.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- DANH SÁCH MÓN ĂN -->
+    <section id="mon-an">
+        <div class="section-header">
+            <span class="section-subtitle">Hành Trình Dọc Đất Nước</span>
+            <h2 class="section-title">Đặc Sản Ba Miền</h2>
+            <p style="color: var(--text-muted);">Chọn vùng miền để khám phá những món ăn trứ danh làm nên tên tuổi ẩm thực Việt trên bản đồ thế giới.</p>
+        </div>
+
+        <!-- Bộ lọc -->
+        <div class="filter-tabs">
+            <button class="filter-btn active" data-filter="all">Tất Cả</button>
+            <button class="filter-btn" data-filter="bac">Miền Bắc</button>
+            <button class="filter-btn" data-filter="trung">Miền Trung</button>
+            <button class="filter-btn" data-filter="nam">Miền Nam</button>
+        </div>
+
+        <!-- Lưới hiển thị món ăn (Render bằng JS) -->
+        <div class="dishes-grid" id="dishes-container"></div>
+    </section>
+
+    <!-- MODAL CHI TIẾT -->
+    <div class="modal" id="dishModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">&times;</button>
+            <img src="" alt="" class="modal-img" id="modalImg">
+            <div class="modal-body">
+                <h2 id="modalTitle"></h2>
+                <div class="modal-meta">
+                    <span id="modalRegion"></span>
+                    <span id="modalFlavor"></span>
+                </div>
+                <p id="modalStory" style="color: var(--text-muted); margin-bottom: 1rem;"></p>
+                <div class="modal-section-title">Nguyên liệu đặc trưng:</div>
+                <p id="modalIngredients" style="color: var(--text-dark); font-size: 0.95rem;"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer id="lien-he">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>🥢 Hương Vị Việt</h3>
+                <p style="font-size: 0.9rem; line-height: 1.7;">Lan tỏa niềm tự hào ẩm thực Việt Nam qua từng câu chuyện văn hóa và hương vị quê hương.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Khám Phá</h4>
+                <ul>
+                    <li><a href="#triet-ly">Triết lý ngũ vị</a></li>
+                    <li><a href="#mon-an">Ẩm thực Miền Bắc</a></li>
+                    <li><a href="#mon-an">Ẩm thực Miền Trung</a></li>
+                    <li><a href="#mon-an">Ẩm thực Miền Nam</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Liên Hệ</h4>
+                <ul>
+                    <li>📍 TP. Hồ Chí Minh, Việt Nam</li>
+                    <li>📧 contact@huongviviet.vn</li>
+                    <li>📞 090 123 4567</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Hương Vị Việt. Thiết kế dành cho những tâm hồn yêu ẩm thực Việt Nam.
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        const dishesData = [
+            {
+                id: 1,
+                name: "Phở Bò Hà Nội",
+                region: "bac",
+                regionName: "Miền Bắc",
+                tag: "Thanh ngọt • Truyền thống",
+                image: "https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?auto=format&fit=crop&w=800&q=80",
+                shortDesc: "Nước dùng ninh từ xương bò cùng thảo mộc như quế, hồi, thảo quả tạo nên hương thơm tinh tế khó quên.",
+                story: "Phở là biểu tượng ẩm thực quốc gia của Việt Nam. Phở Hà Nội chú trọng sự thanh tao của nước dùng trong vắt, bánh phở mềm dai, thịt bò tái chín vừa tới, ăn kèm hành lá, chanh tươi và quẩy giòn.",
+                ingredients: "Xương ống bò, thịt thăn/gầu bò, bánh phở tươi, quế, hoa hồi, thảo quả, gừng nướng, hành tây, hành lá."
+            },
+            {
+                id: 2,
+                name: "Bún Chả Hà Nội",
+                region: "bac",
+                regionName: "Miền Bắc",
+                tag: "Đậm đà • Khói than hoa",
+                image: "https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?auto=format&fit=crop&w=800&q=80",
+                shortDesc: "Thịt ba chỉ và chả băm nướng trên than hồng thơm lừng, thả vào bát nước mắm chua ngọt ăn cùng bún rối.",
+                story: "Món ăn trứ danh của đất Kinh Kỳ với sự đối lập thú vị giữa chả nướng nóng hổi đậm vị và bún tươi mát lành, đi kèm nộm đu đủ xanh cà rốt giòn sần sật.",
+                ingredients: "Thịt ba chỉ, thịt nạc vai xay, bún tươi, nước mắm, giấm, đường, tỏi, ớt, đu đủ xanh, rau sống các loại."
+            },
+            {
+                id: 3,
+                name: "Bún Bò Huế",
+                region: "trung",
+                regionName: "Miền Trung",
+                tag: "Cay nồng • Mắm ruốc",
+                image: "https://images.unsplash.com/photo-1631709497146-a239ef373cf1?auto=format&fit=crop&w=800&q=80",
+                shortDesc: "Hương vị cố đô mạnh mẽ với sả cây, mắm ruốc Huế đặc trưng, giò heo béo ngậy và sa tế cay nồng.",
+                story: "Bún bò Huế mang đậm tính cách ẩm thực miền Trung: đậm đà, cay nồng và cầu kỳ. Điểm nhấn nằm ở mùi thơm quyến rũ của sả và mắm ruốc hòa quyện trong nồi nước dùng đỏ au màu điều.",
+                ingredients: "Bắp bò, giò heo, chả cua, sợi bún to, mắm ruốc Huế, sả cây, dầu màu điều, sa tế ớt, rau chuối bào."
+            },
+            {
+                id: 4,
+                name: "Mì Quảng",
+                region: "trung",
+                regionName: "Miền Trung",
+                tag: "Đậm vị • Dân dã",
+                image: "https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=800&q=80",
+                shortDesc: "Sợi mì vàng nghệ dẻo mềm chan xâm xấp nước nhưn đậm đà, ăn kèm bánh tráng mè nướng giòn rụm.",
+                story: "Đặc sản xứ Quảng không chan ngập nước như phở hay bún mà chỉ dùng lượng nước nhưn vừa đủ thấm đẫm sợi mì, tạo nên độ béo bùi từ đậu phộng rang và dầu phụng.",
+                ingredients: "Sợi mì Quảng, thịt gà hoặc tôm thịt, trứng cút, đậu phộng rang, bánh tráng nướng, rau sống Trà Quế."
+            },
+            {
+                id: 5,
+                name: "Bánh Mì Sài Gòn",
+                region: "nam",
+                regionName: "Miền Nam",
+                tag: "Giòn rụm • Phóng khoáng",
+                image: "https://images.unsplash.com/photo-1600454309261-3dc9b7597637?auto=format&fit=crop&w=800&q=80",
+                shortDesc: "Ổ bánh mì vỏ giòn ruột xốp kẹp đầy ắp pate béo ngậy, thịt nguội, chả lụa, đồ chua và ngò rí.",
+                story: "Được vinh danh là một trong những món ăn đường phố ngon nhất thế giới, bánh mì Sài Gòn thể hiện sự giao thoa văn hóa và tinh thần phóng khoáng của người phương Nam.",
+                ingredients: "Bánh mì giòn, pate gan, bơ trứng gà, thịt xá xíu, chả lụa, dưa leo, đồ chua củ cải cà rốt, ngò rí, ớt."
+            },
+            {
+                id: 6,
+                name: "Cơm Tấm Sườn Bì Chả",
+                region: "nam",
+                regionName: "Miền Nam",
+                tag: "Thơm lừng • Quốc dân",
+                image: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80",
+                shortDesc: "Hạt cơm tấm tơi xốp ăn cùng miếng sườn cốt lết nướng mật ong cháy cạnh, mỡ hành và nước mắm kẹo.",
+                story: "Từ món ăn bình dân của người nông dân miền Nam xưa, cơm tấm đã trở thành 'linh hồn' ẩm thực Sài Gòn, có thể thưởng thức từ sáng sớm đến tận đêm khuya.",
+                ingredients: "Gạo tấm, sườn cốt lết ướp mật ong, bì thính, chả trứng hấp, mỡ hành, đồ chua, nước mắm pha sánh ngọt."
+            }
+        ];
+
+        const container = document.getElementById('dishes-container');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const modal = document.getElementById('dishModal');
+        const closeModal = document.getElementById('closeModal');
+
+        // Hàm hiển thị danh sách món ăn
+        function renderDishes(filter = 'all') {
+            container.innerHTML = '';
+            const filtered = filter === 'all' 
+                ? dishesData 
+                : dishesData.filter(dish => dish.region === filter);
+
+            filtered.forEach(dish => {
+                const card = document.createElement('div');
+                card.className = 'dish-card';
+                card.innerHTML = `
+                    <div class="dish-img-wrapper">
+                        <span class="region-badge">${dish.regionName}</span>
+                        <img src="${dish.image}" alt="${dish.name}" loading="lazy">
+                    </div>
+                    <div class="dish-body">
+                        <h3 class="dish-title">${dish.name}</h3>
+                        <p class="dish-desc">${dish.shortDesc}</p>
+                        <div class="dish-footer">
+                            <span class="dish-tag">${dish.tag}</span>
+                            <button class="btn-detail" onclick="openDishModal(${dish.id})">Xem chi tiết &rarr;</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Xử lý sự kiện lọc vùng miền
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderDishes(btn.getAttribute('data-filter'));
+            });
+        });
+
+        // Mở Modal chi tiết
+        function openDishModal(id) {
+            const dish = dishesData.find(d => d.id === id);
+            if (!dish) return;
+
+            document.getElementById('modalImg').src = dish.image;
+            document.getElementById('modalTitle').textContent = dish.name;
+            document.getElementById('modalRegion').textContent = `📍 Vùng miền: ${dish.regionName}`;
+            document.getElementById('modalFlavor').textContent = `✨ Đặc trưng: ${dish.tag}`;
+            document.getElementById('modalStory').textContent = dish.story;
+            document.getElementById('modalIngredients').textContent = dish.ingredients;
+
+            modal.classList.add('open');
+        }
+
+        // Đóng Modal
+        closeModal.addEventListener('click', () => modal.classList.remove('open'));
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) modal.classList.remove('open');
+        });
+
+        // Khởi chạy lần đầu
+        renderDishes();
+    </script>
+</body>
+</html>
